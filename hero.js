@@ -270,6 +270,12 @@ function enableHeroPullback() {
     ['<span lang="en">Allulose</span> 알룰로스',
       '설탕 대신 알룰로스를 사용한 저당 초콜릿입니다. 알룰로스의 부드러운 단맛이 초콜릿이 녹는 동안 입안에 은은하게 퍼지며, 카카오의 깊은 풍미와 자연스럽게 어우러집니다. 단맛이 잦아든 뒤에는 카카오의 향이 가볍게 남아 깔끔한 마무리를 느낄 수 있습니다.',
       'Soft · Clean · Mild'],
+    ['<span lang="en">Erythritol</span> 에리스리톨',
+      '설탕 대신 에리스리톨을 사용한 저당 초콜릿입니다. 첫입에는 카카오의 풍미와 가벼운 단맛이 느껴지고, 초콜릿이 녹으면서 에리스리톨 특유의 시원한 감각이 입안에 번집니다. 단맛과 함께 스치는 청량감이 산뜻한 인상을 남깁니다.',
+      'Cool · Clear · Fresh'],
+    ['<span lang="en">Monk Fruit</span> 나한과',
+      '설탕 대신 나한과 열매에서 추출한 감미료를 사용한 저당 초콜릿입니다. 나한과 특유의 둥글고 풍부한 단맛이 카카오의 깊은 풍미와 어우러지며, 초콜릿이 녹을수록 은은한 과실감이 느껴집니다. 한 조각이 녹은 뒤에도 부드러운 단맛이 입안에 길게 이어집니다.',
+      'Round · Fruity · Rich'],
   ];
   let switchingPackage = false;
   const cover = stage.querySelector('.hero-cover');
@@ -445,12 +451,15 @@ function enableHeroPullback() {
     if (progress !== 1 || switchingPackage || isPurchaseOpen() || (event.pointerType !== 'mouse' && event.pointerId !== dragId)) return;
     const last = previousPointer;
     previousPointer = { x: event.clientX, y: event.clientY };
-    if (!last) return;
-    if (event.pointerId === dragId && (event.clientX !== last.x || event.clientY !== last.y)) {
+    if (last && event.pointerId === dragId && (event.clientX !== last.x || event.clientY !== last.y)) {
       stage.classList.add('is-package-zoomed');
     }
-    orbit += (event.clientX - last.x) * 2 * Math.PI / Math.max(1, stage.clientWidth);
-    pitch = Math.max(-.52, Math.min(.52, pitch + (event.clientY - last.y) * .003));
+    const bounds = view.getBoundingClientRect();
+    const offsetX = (event.clientX - bounds.left) / bounds.width * 2 - 1;
+    const offsetY = (event.clientY - bounds.top) / bounds.height * 2 - 1;
+    const steer = (offset) => Math.sign(offset) * ramp(Math.abs(offset), .15, 1);
+    orbit = .26 - .72 * steer(offsetX);
+    pitch = .28 * steer(offsetY);
     if (!orbitFrame) orbitFrame = requestAnimationFrame(paintOrbit);
   });
   stage.addEventListener('pointerleave', () => {

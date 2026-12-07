@@ -8,7 +8,7 @@ export async function loadPackage(view, initialProgress, modelPath = './assets/N
 
   const { scene: model } = await new GLTFLoader().loadAsync(new URL(modelPath, import.meta.url).href);
   model.traverse((object) => {
-    if (!object.isMesh || !/^(Front artwork|Rear product)/.test(object.material.name)) return;
+    if (!object.isMesh || !/^(Front artwork|Rear product|Erythritol recessed artwork|Erythritol printed rear)/.test(object.material.name)) return;
     object.material.polygonOffset = true;
     object.material.polygonOffsetFactor = -1;
     object.material.polygonOffsetUnits = -1;
@@ -19,7 +19,8 @@ export async function loadPackage(view, initialProgress, modelPath = './assets/N
   model.position.sub(bounds.getCenter(new Vector3()));
   subject.add(model);
   const scene = new Scene();
-  const ambient = new HemisphereLight(0xfff5ec, 0xbc9e88, .50);
+  const isMonkFruit = modelPath.endsWith("/nuance-monk-fruit.glb");
+  const ambient = new HemisphereLight(0xfff5ec, 0xbc9e88, isMonkFruit ? 1.15 : .50);
   const key = new DirectionalLight(0xffedde, 2);
   const fill = new DirectionalLight(0xf1edff, .55);
   const rim = new DirectionalLight(0xffd6b3, .65);
@@ -31,6 +32,7 @@ export async function loadPackage(view, initialProgress, modelPath = './assets/N
   const camera = new PerspectiveCamera(34, 1, size.y / 2000, size.y * 80);
   const renderer = new WebGLRenderer({ canvas, context, alpha: true, antialias: true });
   renderer.toneMapping = ACESFilmicToneMapping;
+  renderer.toneMappingExposure = isMonkFruit ? 1.75 : 1;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.65));
   const tangent = Math.tan(camera.fov * Math.PI / 360);
   let width = 0;
@@ -63,7 +65,7 @@ export async function loadPackage(view, initialProgress, modelPath = './assets/N
     const distance = faceDistance + (fullDistance - faceDistance) * Math.pow(progress, .76);
     const yaw = front ? 0 : -.26 * progress + orbit;
     const focusY = front ? 0 : size.y * .22 * (1 - progress);
-    camera.position.set(Math.sin(yaw) * distance, front ? 0 : focusY + size.y * .09 * progress + Math.sin(pitch) * distance, Math.cos(yaw) * distance);
+    camera.position.set(Math.sin(yaw) * distance, front ? 0 : focusY + size.y * .09 * progress * (1 - progress) + Math.sin(pitch) * distance, Math.cos(yaw) * distance);
     camera.lookAt(0, focusY, 0);
 
     // Keep the key above screen-right as its angle grazes different faces.
