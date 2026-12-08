@@ -120,12 +120,13 @@ async function revealPattern() {
   try {
     const ready = Promise.race([
       pattern.decode(),
-      new Promise((resolve) => { timeout = window.setTimeout(resolve, 3000); }),
+      new Promise((resolve) => { timeout = window.setTimeout(resolve, 6000); }),
     ]).catch(() => {
       // The stage background can still open if the pattern image is unavailable.
     });
     await Promise.all([
       ready,
+      reducedMotion.matches ? Promise.resolve() : new Promise((resolve) => setTimeout(resolve, 3100)),
       new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
     ]);
   } finally {

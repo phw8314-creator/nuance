@@ -780,3 +780,73 @@
 .hero-package-monk-fruit .hero-package-orbit {
   background-image: url("assets/nuance-monk-fruit-orbit.webp");
 }
+
+.hero-loader {
+  display: grid;
+  place-items: center;
+  background: #D9D1CB;
+  color: #140400;
+}
+.hero-loader-content {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  font: 400 .875rem/1.4 Pretendard, system-ui, sans-serif;
+  letter-spacing: .12em;
+}
+.hero-loader-symbol {
+  display: block;
+  width: clamp(3.5rem, 8vw, 6.25rem);
+  height: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-pattern-loading .hero-loader-label { animation: hero-loading-label 1450ms ease-in-out infinite; }
+}
+@keyframes hero-loading-label {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .36; }
+}
+
+/* The strokes reveal the source PNG. They are never drawn as visible artwork. */
+.hero-loader-trace { fill: none; stroke: white; stroke-linecap: butt; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-pattern-loading .hero-loader-trace { animation: var(--trace-animation) 3500ms linear infinite; }
+  .hero-loader-trace[data-ring="1"] { --trace-animation: loader-draw-inner; }
+  .hero-loader-trace[data-ring="2"] { --trace-animation: loader-draw-second; }
+  .hero-loader-trace[data-ring="3"] { --trace-animation: loader-draw-third; }
+  .hero-loader-trace[data-ring="4"] { --trace-animation: loader-draw-outer; }
+  .is-pattern-loading .hero-loader-finish { animation: loader-finish 3500ms steps(1, end) infinite; }
+  .is-pattern-loading .hero-loader-symbol { animation: loader-reset 3500ms linear infinite; }
+}
+@keyframes loader-draw-inner {
+  0% { stroke-dasharray: 0 1; }
+  17%, 100% { stroke-dasharray: 1 0; }
+}
+@keyframes loader-draw-second {
+  0%, 17% { stroke-dasharray: 0 1; }
+  36%, 100% { stroke-dasharray: 1 0; }
+}
+@keyframes loader-draw-third {
+  0%, 36% { stroke-dasharray: 0 1; }
+  57%, 100% { stroke-dasharray: 1 0; }
+}
+@keyframes loader-draw-outer {
+  0%, 57% { stroke-dasharray: 0 1; }
+  83%, 100% { stroke-dasharray: 1 0; }
+}
+@keyframes loader-finish {
+  0% { opacity: 0; }
+  83%, 100% { opacity: 1; }
+}
+@keyframes loader-reset {
+  0%, 94% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Align homepage content to the same horizontal inset as the hero copy. */
+.nuance-home .home > section:not(.hero-reveal, .profile-band),
+.nuance-home .home > .profile-band > .split,
+.nuance-home .footer-inner {
+  max-width: none;
+  padding-inline: var(--hero-inline-padding);
+}
