@@ -35,3 +35,14 @@ a:focus-visible { outline:2px solid; outline-offset:4px; }
 .profile-band .actions a:first-child { background:var(--paper); border-color:var(--paper); color:var(--ink); outline-color:var(--paper); }
 
 .tasting-set-photo { display: block; width: 100%; height: auto; border-radius: 1.5rem; }
+
+@media (min-width: 1880px) {
+  header, .footer-inner, main:not(.home) { max-width: 104rem; }
+
+  main > .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(4rem, 6vw, 8rem);
+  }
+
+  .split > .tasting-set-photo { max-width: 42rem; }
+}
