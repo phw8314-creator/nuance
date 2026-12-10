@@ -549,25 +549,6 @@
 }
 
 .hero-product-details p { margin: 0; }
-.hero-scene-symbol {
-  --scene-symbol-width: min(72vw, 98svh);
-  position: absolute;
-  inset-inline-start: 66%;
-  /* Half the rendered SVG height, minus a small crop at the top. */
-  inset-block-start: calc(var(--scene-symbol-width) * .503 - 1.5svh);
-  translate: -50% -50%;
-  width: var(--scene-symbol-width);
-  height: auto;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.can-orbit-package .hero-scene-symbol { opacity: .42; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-scene-symbol { transition: opacity 380ms ease-out; }
-}
-
 .hero-product-details p[lang="en"] { margin-block-start: .4em; }
 
 .can-orbit-package .hero-product-details {
@@ -588,10 +569,6 @@
     width: auto;
     translate: none;
     gap: clamp(.2rem, .7svh, .4rem);
-  }
-  .hero-scene-symbol {
-    --scene-symbol-width: min(106vw, 65svh);
-    inset-inline-start: 54%;
   }
 }
 
