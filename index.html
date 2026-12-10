@@ -504,18 +504,19 @@ a:focus-visible { outline:2px solid; outline-offset:4px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-reveal.is-pattern-intro {
-    --hero-title-duration: 320ms;
+    --hero-title-first-duration: 860ms;
+    --hero-title-second-duration: 660ms;
     --hero-title-start: var(--hero-sweep-duration);
-    --hero-title-step: calc(var(--hero-title-duration) / 2);
-    --hero-title-end: calc(var(--hero-title-start) + var(--hero-title-step) + var(--hero-title-duration));
+    --hero-title-second-start: calc(var(--hero-title-start) + var(--hero-title-first-duration) + 85ms);
+    --hero-title-end: calc(var(--hero-title-second-start) + var(--hero-title-second-duration));
   }
   .is-pattern-intro .hero-title-line {
-    --hero-line-start: -.65em;
-    animation: hero-title-line-in var(--hero-title-duration) cubic-bezier(.65, 0, .35, 1) var(--hero-title-start) both;
+    animation: hero-title-write var(--hero-title-first-duration)
+      var(--hero-writing-rhythm, ease-in-out) var(--hero-title-start) both;
   }
   .is-pattern-intro .hero-title-line:last-child {
-    --hero-line-start: .65em;
-    animation-delay: calc(var(--hero-title-start) + var(--hero-title-step));
+    animation-duration: var(--hero-title-second-duration);
+    animation-delay: var(--hero-title-second-start);
   }
   .is-pattern-intro .hero-cover-copy h1::before,
   .is-pattern-intro .hero-cover-copy p,
@@ -524,9 +525,9 @@ a:focus-visible { outline:2px solid; outline-offset:4px; }
   }
 }
 
-@keyframes hero-title-line-in {
-  from { opacity: 0; translate: 0 var(--hero-line-start); }
-  to { opacity: 1; translate: 0 0; }
+@keyframes hero-title-write {
+  from { clip-path: inset(-.4em calc(100% + .3em) -.4em -.3em); }
+  to { clip-path: inset(-.4em -.3em -.4em -.3em); }
 }
 
 @keyframes hero-copy-reveal {
@@ -1586,7 +1587,7 @@ button.invitation-card {
        <li><a href="#top">누앙스 소개</a></li>
        <li><a href="#brand">나만의 단맛 그려보기</a></li>
        <li><a href="tasting-set.html">테이스팅 세트</a></li>
-       <li><a href="tasting-record.html">시식 기록</a></li>
+       <li><a href="#invitation">누앙스 초대장</a></li>
       </ul>
      </nav>
     </div>
@@ -5393,5 +5394,44 @@ void main() {
 </script>
 
 <script src="sweetness-profile.js"></script>
+<script>
+ (() => {
+  if (!CSS.supports('animation-timing-function', 'linear(0, 1)')) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Measure the connected script as one run so the reveal preserves the font's ligatures.
+  document.fonts.ready.then(() => {
+   for (const line of document.querySelectorAll('.hero-title-line')) {
+    const text = line.firstChild;
+    const range = document.createRange();
+    range.setStart(text, 0);
+    const { left, width } = line.getBoundingClientRect();
+    const flourish = parseFloat(getComputedStyle(line).fontSize) * .3;
+    const travel = width + flourish * 2;
+    const stops = [{ progress: 0, time: 0 }];
+    let time = 0;
+    for (let index = 0; index < text.length; index += 1) {
+     const character = text.data[index];
+     range.setEnd(text, index + 1);
+     const progress = index === text.length - 1 ? 1 : Math.min(1,
+      Math.max(stops.at(-1).progress, (range.getBoundingClientRect().right - left + flourish) / travel));
+     const previous = stops.at(-1).progress;
+
+     if (character === ' ') {
+      time += .055;
+      stops.push({ progress: previous, time });
+      time += .018;
+     } else {
+      const strokeTime = /[A-Zfhklty]/.test(character) ? .046 : .023;
+      time += strokeTime + (progress - previous) * .7;
+     }
+     stops.push({ progress, time });
+    }
+    const rhythm = stops.map(stop => `${stop.progress.toFixed(4)} ${(stop.time / time * 100).toFixed(3)}%`);
+    line.style.setProperty('--hero-writing-rhythm', `linear(${rhythm.join(', ')})`);
+   }
+  });
+ })();
+</script>
 </body>
 </html>
