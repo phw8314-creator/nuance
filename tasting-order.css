@@ -1,0 +1,82 @@
+@font-face {
+ font-family: Pretendard;
+ src: url("assets/Pretendard-Regular.woff2") format("woff2");
+ font-weight: 400;
+ font-display: swap;
+}
+@font-face {
+ font-family: Pretendard;
+ src: url("assets/Pretendard-SemiBold.woff2") format("woff2");
+ font-weight: 600;
+ font-display: swap;
+}
+.tasting-set-detail .tasting-set-main { max-width: none; padding-inline: 0; }
+.tasting-order-inner {
+ max-width: 88rem;
+ margin-inline: auto;
+ padding-inline: var(--gutter);
+}
+.tasting-order-controls { max-width: 24rem; width: 100%; justify-self: center; }
+.tasting-order-controls h1 {
+ font: 600 clamp(1.25rem, 2.4vw, 1.75rem)/1.35 Pretendard, system-ui, sans-serif;
+ word-break: keep-all;
+}
+.tasting-order-controls p { max-width: none; }
+.tasting-order-label { display: block; margin-block: 1.5rem .75rem; }
+.tasting-order-quantity, .tasting-order-stepper, .tasting-order-actions, .tasting-order-meta {
+ display: flex;
+ align-items: center;
+ gap: .75rem;
+}
+.tasting-order-quantity, .tasting-order-meta { justify-content: space-between; }
+.tasting-order-stepper span { min-width: 2ch; text-align: center; }
+.tasting-order-quantity output { font-size: 1.125rem; font-weight: 600; }
+.tasting-order-controls button {
+ display: inline-grid;
+ place-items: center;
+ min-width: 44px;
+ min-height: 44px;
+ padding: .5rem .75rem;
+ border: 1px solid var(--ui-border);
+ border-radius: .7rem;
+ background: transparent;
+ color: var(--ink);
+ font: 600 .9375rem/1.35 Pretendard, system-ui, sans-serif;
+ cursor: pointer;
+}
+.tasting-order-controls button:disabled { opacity: .5; cursor: default; }
+.tasting-order-controls button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.tasting-order-controls button:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--ui-border); }
+.tasting-order-actions { margin-block-start: 1.35rem; }
+.tasting-order-actions [data-action="buy"] { flex: 1; background: var(--media); border-color: #927568; }
+.tasting-order-actions button svg { width: 1.125rem; height: 1.125rem; }
+.tasting-order-actions [aria-pressed="true"] svg { fill: currentColor; }
+.tasting-order-status { min-height: 1.5em; margin-block: .5rem .75rem; font-size: .875rem; }
+.tasting-order-meta [data-action="reviews"] { display: inline-flex; border: 0; padding-inline: 0; }
+
+.product-order-photo {
+  display: block;
+  justify-self: center;
+  width: 100%;
+  height: clamp(15rem, 36vw, 30rem);
+  object-fit: contain;
+}
+
+.product-line-nav {
+  margin-top: 2rem;
+  gap: .5rem;
+}
+.product-line-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .45rem .85rem;
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  font-weight: 600;
+}
+.product-line-nav a:hover {
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
